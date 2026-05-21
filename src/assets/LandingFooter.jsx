@@ -1,104 +1,211 @@
-import React from 'react'
+import React, { memo } from 'react'
 import { useTheme } from '../Context/Theme'
 
-function LandingFooter() {
-    const { theme } = useTheme()
-    const dark = theme === "dark"
+interface FooterLink {
+    id ? : number
+    label: string
+    url: string
+}
 
-    const links = [
-        { id: 1, label: "Terms & Conditions", url: "/" },
-        { id: 2, label: "Privacy Policy", url: "/" },
-        { id: 3, label: "FAQ", url: "/" },
-        { id: 4, label: "Contact", url: "/" },
-    ]
+const quickLinks: FooterLink[] = [
+    { id: 1, label: 'Terms & Conditions', url: '/' },
+    { id: 2, label: 'Privacy Policy', url: '/' },
+    { id: 3, label: 'FAQ', url: '/' },
+    { id: 4, label: 'Contact', url: '/' },
+]
 
-    const socials = [
-        { label: "Instagram", url: "/" },
-        { label: "Twitter / X", url: "/" },
-        { label: "YouTube", url: "/" },
-        { label: "Spotify", url: "/" },
-    ]
+const socialLinks: FooterLink[] = [
+    { label: 'Instagram', url: '/' },
+    { label: 'Twitter / X', url: '/' },
+    { label: 'YouTube', url: '/' },
+    { label: 'Spotify', url: '/' },
+]
 
-    return (
-        <footer className={`${dark ? "bg-gray-950 text-white border-gray-800" : "bg-gray-50 text-gray-900 border-gray-200"} border-t`}>
+const footerTheme = {
+    dark: {
+        wrapper: 'bg-gray-950 text-white border-gray-800',
+        title: 'text-gray-400',
+        text: 'text-gray-400',
+        muted: 'text-gray-500',
+        link: 'text-gray-300 hover:text-white',
+        border: 'border-gray-800',
+        bottomText: 'text-gray-600',
+    },
 
-            {/* Main footer grid */}
-            <div className="max-w-6xl mx-auto px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    light: {
+        wrapper: 'bg-gray-50 text-gray-900 border-gray-200',
+        title: 'text-gray-500',
+        text: 'text-gray-500',
+        muted: 'text-gray-400',
+        link: 'text-gray-600 hover:text-gray-900',
+        border: 'border-gray-200',
+        bottomText: 'text-gray-400',
+    },
+}
 
-                {/* Brand */}
-                <div className="lg:col-span-2">
-                    <div className="flex items-center gap-3 mb-4">
-                        <img
-                            src="/music.png"
-                            alt="MusicMenia"
-                            className="h-10 w-10 object-contain"
-                        />
-                        <span className="text-2xl font-bold tracking-tight">MusicMenia</span>
-                    </div>
-                    <p className={`text-xl leading-relaxed max-w-sm ${dark ? "text-gray-400" : "text-gray-500"}`}>
-                        We are a team of music enthusiasts dedicated to providing the best music experience — discover, upload, and share short clips from artists around you.
-                    </p>
-                    <p className={`text-xl mt-4 ${dark ? "text-gray-500" : "text-gray-400"}`}>
-                        📍 123 Music Street, Tune City, Maharashtra, India
-                    </p>
-                </div>
+function FooterSection({
+    title,
+    items,
+    dark,
+}: {
+    title: string
+    items: FooterLink[]
+    dark: boolean
+}) {
+    const currentTheme = dark ?
+        footerTheme.dark :
+        footerTheme.light
 
-                {/* Quick Links */}
-                <div>
-                    <h3 className={`text-2xl font-semibold uppercase inline-block border-blue-500 border-b-2 tracking-widest mb-4 ${dark ? "text-gray-400" : "text-gray-500"}`}>
-                        Quick Links
-                    </h3>
-                    <ul className="space-y-3">
-                        {links.map(l => (
-                            <li key={l.id}>
-                            <a
-                                    href={l.url}
-                                    className={`text-xl transition-colors ${dark ? "text-gray-300 hover:text-white" : "text-gray-600 hover:text-gray-900"}`}
-                                >
-                                    {l.label}
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
+    return ( <
+        div >
+        <
+        h3 className = { `
+                    text-2xl
+                    font-semibold
+                    uppercase
+                    tracking-widest
+                    inline-block
+                    border-b-2
+                    border-blue-500
+                    mb-5
+                    ${currentTheme.title}
+                ` } >
+        { title } <
+        /h3>
 
-                {/* Socials */}
-                <div>
-                    <h3 className={`text-2xl font-semibold uppercase inline-block border-blue-500 border-b-2  tracking-widest mb-4 ${dark ? "text-gray-400" : "text-gray-500"}`}>
-                        Follow Us
-                    </h3>
-                    <ul className="space-y-3">
-                        {socials.map(s => (
-                            <li key={s.label}>
-                                
-                                <a
-                                    href={s.url}
-                                    className={`text-xl transition-colors ${dark ? "text-gray-300 hover:text-white" : "text-gray-600 hover:text-gray-900"}`}
-                                >
-                                    {s.label}
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-
-            </div> 
-
-            {/* Bottom bar */}
-            <div className={`border-t ${dark ? "border-gray-800" : "border-gray-200"}`}>
-                <div className="max-w-6xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-                    <p className={`text-base md:text-2xl ${dark ? "text-gray-600" : "text-gray-400"}`}>
-                        © {new Date().getFullYear()} MusicMenia. All rights reserved.
-                    </p>
-                    <p className={`text-base md:text-xl tracking-widest ${dark ? "text-gray-600" : "text-gray-400"}`}>
-                        🎵 DISCOVER · CREATE · SHARE
-                    </p>
-                </div>
-            </div>
-
-        </footer>
+        <
+        ul className = "space-y-3" > {
+            items.map((item) => ( <
+                li key = { item.label } >
+                <
+                a href = { item.url }
+                className = { `
+                                text-lg
+                                md:text-xl
+                                transition-all
+                                duration-300
+                                hover:translate-x-1
+                                inline-block
+                                ${currentTheme.link}
+                            ` } >
+                { item.label } <
+                /a> <
+                /li>
+            ))
+        } <
+        /ul> <
+        /div>
     )
 }
 
-export default LandingFooter
+function LandingFooter() {
+    const { theme } = useTheme()
 
+    const dark = theme === 'dark'
+
+    const currentTheme = dark ?
+        footerTheme.dark :
+        footerTheme.light
+
+    return ( <
+        footer className = { `
+                border-t
+                overflow-hidden
+                ${currentTheme.wrapper}
+            ` } >
+        { /* Main Footer */ } <
+        div className = "
+        max - w - 7 xl mx - auto px - 6 lg: px - 10 py - 14 grid grid - cols - 1 sm: grid - cols - 2 lg: grid - cols - 4 gap - 12 " >
+        { /* Brand Section */ } <
+        div className = "lg:col-span-2" >
+        <
+        div className = "flex items-center gap-3 mb-5" >
+        <
+        img src = "/music.png"
+        alt = "MusicMenia"
+        className = "
+        h - 11 w - 11 object - contain rounded - full " /
+        >
+
+        <
+        h2 className = "
+        text - 3 xl font - bold tracking - tight " >
+        MusicMenia <
+        /h2> <
+        /div>
+
+        <
+        p className = { `
+                            text-lg
+                            md:text-xl
+                            leading-relaxed
+                            max-w-md
+                            ${currentTheme.text}
+                        ` } >
+        We are a passionate team of music enthusiasts dedicated to building the ultimate music - sharing experience— discover, upload, and share short clips from artists around you. <
+        /p>
+
+        <
+        p className = { `
+                            mt-5
+                            text-base
+                            md:text-lg
+                            flex
+                            items-center
+                            gap-2
+                            ${currentTheme.muted}
+                        ` } >
+        📍123 Music Street, Tune City, Maharashtra, India <
+        /p> <
+        /div>
+
+        { /* Quick Links */ } <
+        FooterSection title = "Quick Links"
+        items = { quickLinks }
+        dark = { dark }
+        />
+
+        { /* Social Links */ } <
+        FooterSection title = "Follow Us"
+        items = { socialLinks }
+        dark = { dark }
+        /> <
+        /div>
+
+        { /* Bottom Footer */ } <
+        div className = { `
+                    border-t
+                    ${currentTheme.border}
+                ` } >
+        <
+        div className = "
+        max - w - 7 xl mx - auto px - 6 lg: px - 10 py - 5 flex flex - col md: flex - row items - center justify - between gap - 4 " >
+        <
+        p className = { `
+                            text-sm
+                            sm:text-base
+                            md:text-lg
+                            ${currentTheme.bottomText}
+                        ` } >
+        ©{ new Date().getFullYear() }
+        MusicMenia.All rights reserved. <
+        /p>
+
+        <
+        p className = { `
+                            text-sm
+                            sm:text-base
+                            md:text-lg
+                            tracking-[0.25em]
+                            text-center
+                            ${currentTheme.bottomText}
+                        ` } >
+        🎵DISCOVER· CREATE· SHARE <
+        /p> <
+        /div> <
+        /div> <
+        /footer>
+    )
+}
+
+export default memo(LandingFooter)
